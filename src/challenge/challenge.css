@@ -15,30 +15,113 @@
 .challenge-stage input[type='range'] { display: block; width: 100%; min-height: 44px; accent-color: #214b3b; cursor: pointer; }
 .challenge-stage .mood-endpoints { display: flex; justify-content: space-between; gap: 10px; font-size: .68rem; color: #65705f; }
 .challenge-stage .mood-description { font-family: Georgia, serif; font-style: italic; font-size: 1.3rem; color: #803e37; margin-top: 24px; }
-.challenge-stage .table-scene { position: relative; width: min(100%, 480px); height: 350px; margin: 30px auto 10px; }
-.challenge-stage .dinner-table { position: absolute; inset: 68px 62px; border: 8px double #bcc7ac; border-radius: 45%; background: #e8eddf; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #214b3b; }
+.challenge-stage .seat-clue { margin-top: 26px; text-align: center; font-family: Georgia, serif; font-style: italic; color: #803e37; }
+.challenge-stage .table-scene { position: relative; width: min(100%, 480px); height: 380px; margin: 14px auto 10px; }
+.challenge-stage .table-door { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 2px 10px; border: 2px solid #8b6b4a; border-bottom: 0; border-radius: 6px 6px 0 0; background: #f4e9dc; font-size: .7rem; font-weight: 650; color: #5b4430; white-space: nowrap; }
+.challenge-stage .dinner-table { position: absolute; inset: 96px 78px; border: 8px double #bcc7ac; border-radius: 45%; background: #e8eddf; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #214b3b; text-align: center; }
 .challenge-stage .dinner-table span { font-size: .52rem; letter-spacing: .14em; }
-.challenge-stage .dinner-table strong { font: italic 2.2rem/1.6 Georgia, serif; font-weight: 400; }
-.challenge-stage .seat { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #a6ad9e; border-radius: 50% 50% 5px 5px; background: #fffefa; color: #214b3b; font-weight: 650; cursor: pointer; }
+.challenge-stage .dinner-table strong { font: italic 2rem/1.4 Georgia, serif; font-weight: 400; }
+.challenge-stage .dinner-table .clockwise { font-size: .8rem; letter-spacing: 0; color: #803e37; font-weight: 650; }
+.challenge-stage .seat { position: absolute; width: 66px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 1px solid #a6ad9e; border-radius: 14px 14px 5px 5px; background: #fffefa; color: #214b3b; font-weight: 650; cursor: pointer; padding: 2px; }
+.challenge-stage .seat-icon { font-size: 1.1rem; line-height: 1; }
+.challenge-stage .seat-name { font-size: .66rem; line-height: 1.1; }
 .challenge-stage .seat:hover { background: #e8eddf; }
 .challenge-stage .seat[aria-pressed='true'] { background: #214b3b; color: #fffdf6; border: 3px solid #b5976d; }
-.challenge-stage .seat-1 { top: 8px; left: calc(30% - 24px); }
-.challenge-stage .seat-2 { top: 8px; left: calc(70% - 24px); }
-.challenge-stage .seat-3 { top: 95px; right: 0; transform: rotate(90deg); }
-.challenge-stage .seat-4 { bottom: 95px; right: 0; transform: rotate(90deg); }
-.challenge-stage .seat-5 { bottom: 8px; left: calc(70% - 24px); transform: rotate(180deg); }
-.challenge-stage .seat-6 { bottom: 8px; left: calc(30% - 24px); transform: rotate(180deg); }
-.challenge-stage .seat-7 { bottom: 95px; left: 0; transform: rotate(-90deg); }
-.challenge-stage .seat-8 { top: 95px; left: 0; transform: rotate(-90deg); }
-.challenge-stage .seat-3 span, .challenge-stage .seat-4 span { transform: rotate(-90deg); }
-.challenge-stage .seat-5 span, .challenge-stage .seat-6 span { transform: rotate(180deg); }
-.challenge-stage .seat-7 span, .challenge-stage .seat-8 span { transform: rotate(90deg); }
+.challenge-stage .seat-1 { top: 24px; left: calc(50% - 33px); }
+.challenge-stage .seat-2 { top: 40px; right: 8%; }
+.challenge-stage .seat-3 { top: calc(50% - 28px); right: 0; }
+.challenge-stage .seat-4 { bottom: 24px; right: 8%; }
+.challenge-stage .seat-5 { bottom: 4px; left: calc(50% - 33px); }
+.challenge-stage .seat-6 { bottom: 24px; left: 8%; }
+.challenge-stage .seat-7 { top: calc(50% - 28px); left: 0; }
+.challenge-stage .seat-8 { top: 40px; left: 8%; }
 .challenge-stage .seat-choice { text-align: center; font-size: .85rem; }
+.challenge-stage .mood-bar { -webkit-appearance: none; appearance: none; padding: 0; border: 0; margin: 10px auto 0; height: 32px; min-width: 260px; background: transparent; }
+.challenge-stage .mood-bar::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #bcc7ac, #803e37); }
+.challenge-stage .mood-bar::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 28px; margin-top: -10px; border-radius: 5px; background: #214b3b; border: 2px solid #fffdf6; box-sizing: border-box; }
+.challenge-stage .mood-bar::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #bcc7ac, #803e37); }
+.challenge-stage .mood-bar::-moz-range-thumb { width: 20px; height: 28px; border-radius: 5px; background: #214b3b; border: 2px solid #fffdf6; box-sizing: border-box; }
+.challenge-stage .mood-bar:disabled { cursor: not-allowed; opacity: .55; }
+.challenge-stage .jukebox-playing { margin-top: 18px; padding: 12px 14px; border: 1px dashed #803e37; background: #f4e9dc; color: #803e37; font-size: .85rem; }
+.challenge-stage .jukebox-title { font-weight: 650; }
+.challenge-stage button:disabled { cursor: not-allowed; opacity: .5; }
+
+/* NisseID-lommeboka */
+.challenge-stage .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.challenge-stage .wallet-panel { margin-top: 30px; padding: 22px; border: 2px solid #214b3b; border-radius: 10px; background: #f2f2e8; }
+.challenge-stage .wallet-panel h2 { font: 1.45rem/1.25 Georgia, serif; color: #214b3b; }
+.challenge-stage .wallet-lead { font-size: .8rem; color: #65705f; margin-top: 6px; }
+.challenge-stage .wallet-status, .challenge-stage .wallet-notice { margin-top: 12px; padding: 10px 12px; background: #fffefa; border-left: 4px solid #b5976d; font-size: .85rem; }
+.challenge-stage .wallet-tasks { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.challenge-stage .wallet-task { padding: 10px 12px; border: 1px solid #d9dece; border-radius: 6px; background: #fffefa; opacity: .6; }
+.challenge-stage .wallet-task.is-active { opacity: 1; border-color: #214b3b; }
+.challenge-stage .wallet-task.is-done { opacity: .85; }
+.challenge-stage .wallet-task-title { font-size: .95rem; font-weight: 650; }
+.challenge-stage .wallet-body { margin-top: 10px; display: grid; gap: 10px; min-width: 0; }
+.challenge-stage .wallet-hint { font-size: .8rem; color: #65705f; font-style: italic; }
+.challenge-stage .wallet-error { color: #9c322b; font-weight: 600; font-size: .85rem; }
+.challenge-stage .wallet-ok { margin-top: 8px; color: #214b3b; font-weight: 650; font-size: .85rem; }
+.challenge-stage .wallet-final { font-size: 1rem; }
+.challenge-stage .wallet-button { justify-self: start; padding: 10px 16px; border: 0; border-radius: 4px; background: #214b3b; color: #fffdf6; font-weight: 650; cursor: pointer; }
+.challenge-stage .scan-area { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.challenge-stage .qr-code { display: grid; grid-template-columns: repeat(7, 14px); grid-auto-rows: 14px; padding: 8px; background: #fffefa; border: 2px solid #293c32; }
+.challenge-stage .qr-code span.on { background: #293c32; }
+.challenge-stage .wallet-phone { width: 62px; height: 104px; border-radius: 12px; border: 3px solid #293c32; background: #214b3b; color: #fffdf6; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px; cursor: grab; touch-action: none; user-select: none; transition: transform .4s ease; position: relative; z-index: 1; }
+.challenge-stage .wallet-phone.is-dragging { transition: none; cursor: grabbing; }
+.challenge-stage .phone-screen { font-size: .62rem; font-weight: 700; background: #fffdf6; color: #214b3b; border-radius: 4px; padding: 10px 3px; }
+.challenge-stage .phone-label { font-size: .6rem; }
+.challenge-stage .roman-disc { width: 230px; height: 230px; max-width: 100%; border-radius: 50%; overflow: hidden; border: 4px double #214b3b; background: #fffefa; display: grid; place-items: center; justify-self: center; }
+.challenge-stage .roman-code { display: inline-block; font: 700 1.05rem/1 'Courier New', monospace; letter-spacing: .04em; color: #803e37; white-space: nowrap; animation: wallet-spin 6s linear infinite; }
+.challenge-stage .roman-code.is-reversed { animation-direction: reverse; }
+@keyframes wallet-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .challenge-stage .roman-code, .challenge-stage .roman-code.is-reversed { animation: none; transform: rotate(180deg); }
+  .challenge-stage .wallet-phone { transition: none; }
+}
+.challenge-stage .code-timer { height: 6px; background: #d9dece; border-radius: 3px; overflow: hidden; }
+.challenge-stage .code-timer span { display: block; height: 100%; background: #803e37; transition: width .2s linear; }
+.challenge-stage .code-countdown { font-size: .8rem; }
+.challenge-stage .share-title { font-weight: 650; }
+.challenge-stage .share-hint { font-size: .7rem; color: #65705f; margin-top: -8px; }
+.challenge-stage .share-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.challenge-stage .share-list li { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; }
+.challenge-stage .share-list input { margin-top: 3px; flex: none; }
+.challenge-stage .share-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.challenge-stage .accept-all-button { padding: 16px 28px; border: 0; border-radius: 999px; background: #803e37; color: #fffdf6; font-size: 1.1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #5b2a25; }
+.challenge-stage .terms-intro { font-weight: 650; }
+.challenge-stage .terms-counter { font-size: .8rem; color: #65705f; }
+.challenge-stage .terms-row { display: flex; gap: 14px; align-items: flex-start; }
+.challenge-stage .jurist { flex: none; width: 110px; display: grid; gap: 6px; justify-items: center; }
+.challenge-stage .jurist-bubble { position: relative; padding: 6px 8px; border-radius: 10px; background: #fffefa; border: 1px solid #a6ad9e; font-size: .68rem; text-align: center; }
+.challenge-stage .jurist-button { display: grid; justify-items: center; gap: 2px; padding: 8px; border: 2px solid #803e37; border-radius: 10px; background: #fffefa; cursor: pointer; font-size: 1.5rem; }
+.challenge-stage .jurist-button.is-paused { background: #f4e9dc; }
+.challenge-stage .jurist-name { font-size: .62rem; font-weight: 650; color: #803e37; }
+.challenge-stage .terms-frame { position: relative; flex: 1; min-width: 0; padding: 54px 0; }
+.challenge-stage .terms-frame-wide { padding-right: 150px; }
+.challenge-stage .terms-box { height: 12.5rem; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #a6ad9e; background: #fffefa; padding: 8px 12px; font-size: .8rem; line-height: 1.4; }
+.challenge-stage .terms-box h4 { font-family: Georgia, serif; font-size: .95rem; padding-bottom: 6px; }
+.challenge-stage .terms-box p { min-height: 3.4em; padding-block: 6px; border-top: 1px dotted #d9dece; }
+.challenge-stage .consent-button { position: absolute; padding: 10px 14px; border: 0; border-radius: 4px; background: #214b3b; color: #fffdf6; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.challenge-stage .consent-below { bottom: 6px; left: 0; }
+.challenge-stage .consent-above { top: 6px; right: 0; }
+.challenge-stage .terms-frame-wide .consent-above { right: 150px; }
+.challenge-stage .consent-right { top: calc(50% - 20px); right: 0; }
 @media (max-width: 600px) {
   .challenge-stage .mood-panel { padding: 24px 16px; }
-  .challenge-stage .table-scene { height: 320px; }
-  .challenge-stage .dinner-table { inset: 66px 48px; border-width: 6px; }
-  .challenge-stage .dinner-table strong { font-size: 1.45rem; }
+  .challenge-stage .mood-panel { padding-inline: 8px; }
+  .challenge-stage .table-scene { height: 360px; }
+  .challenge-stage .dinner-table { inset: 92px 66px; border-width: 6px; }
+  .challenge-stage .dinner-table strong { font-size: 1.2rem; }
   .challenge-stage .dinner-table span { font-size: .4rem; letter-spacing: .06em; }
-  .challenge-stage .seat { width: 42px; height: 44px; }
+  .challenge-stage .dinner-table .clockwise { font-size: .66rem; }
+  .challenge-stage .seat { width: 58px; height: 52px; }
+  .challenge-stage .seat-1, .challenge-stage .seat-5 { left: calc(50% - 29px); }
+  .challenge-stage .seat-2, .challenge-stage .seat-4 { right: 2%; }
+  .challenge-stage .seat-6, .challenge-stage .seat-8 { left: 2%; }
+  .challenge-stage .seat-3, .challenge-stage .seat-7 { top: calc(50% - 26px); }
+  .challenge-stage .wallet-panel { padding: 14px 10px; }
+  .challenge-stage .wallet-task { padding: 10px 8px; }
+  .challenge-stage .terms-row { flex-direction: column; align-items: stretch; }
+  .challenge-stage .jurist { width: auto; grid-auto-flow: column; justify-content: start; align-items: center; }
+  .challenge-stage .scan-area { gap: 24px; }
 }
