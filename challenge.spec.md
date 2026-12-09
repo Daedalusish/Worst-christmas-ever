@@ -2,6 +2,10 @@
 
 ## Vertskapets personlighet
 
+Granbar julegilde har invitert hele familien. Vertskapet håper særlig at svigerfamilien gir opp, så det har opprettet et høytidelig klagekontor som verifiserer identitet, kalibrerer julestemning og forvalter bordprotokollen. Alle møter de samme hindringene. Første forsøk skal kreve at brukeren finner og kombinerer ledetråder. En bruker som kjenner fasiten, skal kunne gjenta den med få, presise handlinger.
+
+Påmeldingen gjelder én person. Ingen gjesteantall, følge eller påmelding av andre. Demoen sender ingen opplysninger og reserverer ingen plasser. Flere gyldige navn og bidrag, inkludert norske tegn og verdier med blanktegn rundt, skal fortsatt kunne bekreftes med kjernens vanlige trimming.
+
 ## Steg 2: Opplysninger – hindring, utløser, hint og løsning
 
 ### Idé
@@ -91,7 +95,53 @@ Steg 2 ser ut som før: feltene «Navnet ditt» og «Hva tar du med til gildet?�
 
 ## Steg 3: Julestemning – hindring, utløser, hint og løsning
 
+### Jukeboksen
+Julestemningen velges med en stemningsbar fra 0 til 100. Hver gang brukeren velger en verdi, spiller klagekontorets jukeboks en julesang, og sangen kan ikke avbrytes.
+
+- Kontrollen er fortsatt en native `input type="range"` (min 0, max 100, step 1) med etiketten «Hvor mye jul er det i deg akkurat nå?», så den har rollen `slider`. Startverdien er `values.mood ?? 50`. Det spilles ingen sang når steget åpnes.
+- Valgt verdi vises stort som i dag («N / 100»), sammen med stemningsbeskrivelsen.
+- **Et valg** er hver native `change`-hendelse: når brukeren slipper håndtaket eller klikker på baren, og hvert piltastetrykk. Å dra uten å slippe spiller ingenting.
+- **Ved hvert valg spilles en sang i nøyaktig 4 sekunder.** Mens den spilles:
+  - er baren, «Videre til bordet» og «Tilbake til opplysningene» deaktivert;
+  - vises «♪ Sangen spilles ferdig. Klagekontoret avbryter ikke julesanger. (N s)» med nedtelling;
+  - har et klikk på «Videre» ingen virkning. Sangen kan ikke avbrytes, hoppes over eller dempes i appen.
+- Sangen avhenger av valgt verdi:
+  - 0–24 «Glade jul / Stille natt» (sakte)
+  - 25–74 «Jingle Bells»
+  - 75–100 «Deilig er jorden» (i overdrevent høyt tempo)
+  
+  Alle melodiene er falt i det fri. De spilles som korte utdrag syntetisert med Web Audio API (oscillatorer). Ingen lydfiler, ingen nettverkskall og ingen innspillinger.
+- Låsingen styres av en tidtaker på 4 s, ikke av lydavspillingen. Steget fungerer derfor likt når lyd er slått av, blokkert eller ikke støttes i nettleseren. Lyden startes bare etter en brukerhandling. Tidtaker og lyd stoppes hvis komponenten forlates.
+- **Hint:** «Jukeboksen tar imot én bestilling om gangen. Sikt godt.»
+- Det er altså mulig, men kostbart, å finjustere: hvert piltastetrykk er et nytt valg med ny sang på 4 s.
+- 0 og 100 nås ved å dra eller klikke helt til endene av baren.
+- `onNext(verdi)` kalles bare fra «Videre til bordet» når ingen sang spilles. Verdien som bekreftes, er den siste valgte heltallsverdien.
+- For at testene skal kunne treffe presist, får håndtaket en fast bredde på 20 px med egen CSS for både `::-webkit-slider-thumb` og `::-moz-range-thumb`, og baren er minst 260 px bred ved 360 px skjermbredde.
+
 ## Steg 4: Bordplass – hindring, utløser, hint og løsning
+
+### Tyd bordkartet
+Dagens nummererte stolvalg byttes ut med et bordkart der brukeren må tyde bordprotokollen for å finne ønsket plass.
+
+Vis åtte valgbare stoler rundt et bord. Merk døren ved stolen øverst, vis en pil med klokken, og gi hver stol et synlig, entydig motivnavn. Vis ledetråden «Stolen ved døren er plass 1. Tell med klokken.»
+
+| Plass | Motiv | Posisjon |
+| --- | --- | --- |
+| 1 | Krans | Øverst, ved døren |
+| 2 | Bjelle | Øverst til høyre |
+| 3 | Stjerne | Til høyre |
+| 4 | Hjerte | Nederst til høyre |
+| 5 | Kongle | Nederst |
+| 6 | Lys | Nederst til venstre |
+| 7 | Pakke | Til venstre |
+| 8 | Nisse | Øverst til venstre |
+
+- Stolene viser ikke plassnummer. Hver stol er en knapp med motivnavnet som tilgjengelig navn (f.eks. «Krans»), og valgt stol markeres med `aria-pressed="true"`.
+- Plassnummeret avsløres først etter at brukeren har valgt en stol. Da vises «Du har valgt plass N.»
+- Brukeren kan bytte stol, og hvert nytt valg erstatter det forrige (`onChange('seat', N)`). Alle åtte stoler kan velges, og bare én er valgt om gangen. Det vises tydelig hvilken stol som er valgt.
+- «Bekreft påmelding» bruker eksisterende kjernevalidering (`onNext()`). Uten valgt stol blir brukeren i steg 4 og får feltfeilen. Med en gyldig stol åpnes den faste bekreftelsen med riktig plassnummer.
+- Stolvalget beholdes ved tilbakegang og redigering, og brukeren kan bytte plass.
+- Ved 360 og 1280 px skal brukeren kunne lese protokollen, se alle motivene og pilen, velge stol og bekrefte.
 
 ## Ekstra personlige felter (aldri antall eller andre deltakere)
 
@@ -119,6 +169,27 @@ Steg 2 ser ut som før: feltene «Navnet ditt» og «Hva tar du med til gildet?�
 
 Ingen `evaluate` som setter `scrollTop` eller tilstand. Er navn eller bidrag tomt/blankt, stopper adapteren etter første «Videre» (steg 2 med feltfeil).
 
+**Steg 3:**
+1. Klikk på baren der ønsket verdi ligger, eller dra håndtaket dit og slipp. Dra helt ut til endene for 0 eller 100.
+2. Vent til sangen er ferdig (4 s).
+3. Stemmer ikke verdien helt, juster med piltastene. Hvert trykk gir en ny sang på 4 s.
+4. Trykk «Videre til bordet» når sangen er ferdig.
+
+`completeMood` i `tests/team/solve.js`:
+- regner ut x-posisjon fra barens `boundingBox()`: venstre + 10 + verdi/100 × (bredde − 20);
+- klikker der med `page.mouse.click`;
+- venter på at «Videre til bordet» blir aktiv igjen;
+- leser den viste verdien, og bruker piltastene ved avvik. Hvert trykk venter på at sangen er ferdig.
+- Slik koster normalt hvert stemningsvalg én sang på 4 s, og felles tester holder seg innenfor tidsgrensen på 30 s per test.
+- Adapteren bruker ikke `page.clock` til å hoppe over sangen; den venter faktisk. Gruppens egne tester av låsingen kan bruke `page.clock`.
+
+**Steg 4:**
+1. Finn døren og stolen ved den (Krans = plass 1), og tell med klokken til ønsket plass.
+2. Trykk stolen med motivet for plassen: 1 Krans, 2 Bjelle, 3 Stjerne, 4 Hjerte, 5 Kongle, 6 Lys, 7 Pakke, 8 Nisse.
+3. Kontroller «Du har valgt plass N.», og trykk «Bekreft påmelding».
+
+`completeSeat` i `tests/team/solve.js` slår opp motivet fra plassnummeret med en fast tabell i `solve.js`, trykker stolknappen med eksakt motivnavn og deretter «Bekreft påmelding». Gruppens baseline-tester som bruker «Plass N» som knappenavn, tilpasses motivnavnene.
+
 ## Akseptansekriterier og prioritering
 
 **Steg 2:**
@@ -130,4 +201,21 @@ Ingen `evaluate` som setter `scrollTop` eller tilstand. Er navn eller bidrag tom
 - Ingen nettverkskall, ingen lagring, ingen tidsavhengig venting eller tilfeldighet.
 - Gruppens tester dekker hver deloppgave A–D og Julenissen-egget. Eksisterende baseline-tester tilpasses den nye flyten.
 
+**Steg 3:**
+- 0, 42 og 100 kan velges og bekreftes; bekreftelsessiden viser riktig verdi.
+- Hvert valg (slipp, klikk eller piltast) låser baren, «Videre» og «Tilbake» i 4 s og viser nedtellingen.
+- Klikk på «Videre» under sangen gir ingen videregang.
+- Låsingen virker også uten lyd.
+- Ingen lydfiler eller nettverkskall.
+
+**Steg 4:**
+- Alle åtte stoler kan velges, og «Du har valgt plass N.» viser riktig nummer for hver av dem.
+- Plassnummeret er ikke synlig på stolene før valg.
+- Bytte av stol erstatter forrige valg; bare én stol har `aria-pressed="true"`.
+- «Bekreft påmelding» uten valgt stol gir kjernens feltfeil og blir i steg 4.
+- Valgt stol beholdes ved tilbakegang og «Endre opplysninger».
+- Dør, pil, ledetråd og alle motiver er synlige ved 360 og 1280 px uten horisontal rulling.
+
 **Prioritering (steg 2):** A og C først, deretter B, så D. Julenissen-egget til slutt.
+
+**Prioritering totalt:** Steg 4 (bordkartet) og låsingen i steg 3 er små og robuste og bør bli ferdige før de mest avanserte delene av steg 2 (D, deretter B). I steg 3 kommer låsing og nedtelling før selve melodiene.
