@@ -1,6 +1,6 @@
 {
   "name": "agent",
-  "image": "node:26-bookworm",
+  "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "node",
   // Mounted at slots/NAME, next to .git, just like on the host,
   // so the worktree's pointer files resolve in here too.
@@ -12,6 +12,9 @@
   // keep-id: node in here is you on the host, so files stay yours.
   // no-new-privileges: blocks sudo and other setuid programs, so the agent can't become root.
   "runArgs": ["--userns=keep-id", "--security-opt=no-new-privileges"],
+  // npm's global dir is root-owned, so user-level CLIs (OpenSpec) go in ~/.local
+  "remoteEnv": { "PATH": "/home/node/.local/bin:${containerEnv:PATH}" },
+  "postCreateCommand": "npm install -g --prefix /home/node/.local @fission-ai/openspec@latest && npx -y playwright@1.65.2 install chromium",
   "features": {
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   }
