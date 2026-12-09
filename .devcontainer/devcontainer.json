@@ -1,0 +1,18 @@
+{
+  "name": "agent",
+  "image": "node:26-bookworm",
+  "remoteUser": "node",
+  // Mounted at slots/NAME, next to .git, just like on the host,
+  // so the worktree's pointer files resolve in here too.
+  // relabel=shared lets the container through SELinux.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/slots/${localWorkspaceFolderBasename},type=bind,relabel=shared",
+  "workspaceFolder": "/slots/${localWorkspaceFolderBasename}",
+  // This repo's .git, read-write: the agent's commits land here straight away
+  "mounts": ["source=${localWorkspaceFolder}/../../.git,target=/.git,type=bind,relabel=shared"],
+  // keep-id: node in here is you on the host, so files stay yours.
+  // no-new-privileges: blocks sudo and other setuid programs, so the agent can't become root.
+  "runArgs": ["--userns=keep-id", "--security-opt=no-new-privileges"],
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  }
+}
