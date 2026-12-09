@@ -42,11 +42,21 @@ Steg 2 ser ut som før: feltene «Navnet ditt» og «Hva tar du med til gildet?�
 - Ingen avkrysning eller felt handler om antall personer, følge eller andre deltakere.
 
 ### D. Samtykke
-- En rullbar boks (fast høyde, ca. 8–10 linjer synlig) med humoristiske «Vilkår for deltakelse på julegilde». Den starter med 3 paragrafer (§ 1–3) og er lengre enn boksen.
-- **Vilkårene skrives mens du leser:** Hver gang brukeren ruller til nær bunnen (innen ca. 40 px), legges én ny paragraf til nederst, så bunnen flytter seg unna. Paragrafene er absurde og nummererte, f.eks. «§ 7. Gjesten forplikter seg til å rose sausen minst to ganger.» Ny paragraf kan ha en kort «skrives …»-animasjon (maks ca. 0,5 s), men det kommer ikke tekst på tid uten at brukeren ruller.
-- Det finnes en fast øvre grense: **§ 12 er siste paragraf** og avsluttes med «Slutt på vilkårene. Dessverre.». Etter § 12 kommer det ikke flere. En teller over boksen viser «Lest: § N av ?» frem til § 12, deretter «Lest: § 12 av 12».
-- Knappen «Jeg samtykker» er deaktivert til § 12 er lagt til og brukeren har rullet helt til bunnen. Teksten over boksen: «Les vilkårene (alle sammen).»
-- Løsningen er deterministisk: Fortsetter man å rulle nedover, når man alltid bunnen etter et endelig antall rulletak. Ingen tilfeldighet, ingen ventetid utover animasjonen.
+- En rullbar boks (fast høyde, ca. 8–10 linjer synlig) med humoristiske «Vilkår for deltakelse på julegilde». Den starter med 3 paragrafer (§ 1–3) og er lengre enn boksen. Teksten over boksen: «Les vilkårene (alle sammen).» En teller viser «Lest: § N av ?».
+- Ved siden av boksen sitter **Juristnissen**, en liten figur med fjærpenn (synlig knapp med tilgjengelig navn «Juristnissen»), som «skriver» vilkårene.
+- Paragrafene er absurde og nummererte, f.eks. «§ 7. Gjesten forplikter seg til å rose sausen minst to ganger.» De lages deterministisk fra en fast liste med maler og løpenummer, så teksten blir praktisk talt uendelig.
+
+**Fase 1, sakte (§ 4–16):** Hver gang brukeren ruller til nær bunnen (innen ca. 40 px), legges én ny paragraf til nederst, så bunnen flytter seg unna. Det kommer ikke tekst på tid i denne fasen. «Jeg samtykker» er deaktivert.
+
+**Fase 2, løpsk (fra § 17):** Når § 16 er lagt til og brukeren har rullet til bunnen av den, går Juristnissen amok:
+- «Jeg samtykker» blir aktiv, men nye paragrafer kommer nå automatisk og raskt, én ca. hvert 600. ms.
+- Hver ny paragraf ruller boksen tilbake til toppen og flytter «Jeg samtykker» til en ny plass rundt boksen. Plassene følger en fast syklus: under, over, til høyre og under igjen (på 360 px bare under og over). Knappen er dermed svært vanskelig å treffe.
+- Telleren endres til «Lest: § N av ∞ – Juristnissen er i flytsonen».
+- **Løsningen er å trykke på Juristnissen.** Han tar da kaffepause: skrivingen stopper, boksen og knappen står stille, og teksten «☕ Juristnissen har kaffepause» vises. Nå kan «Jeg samtykker» trykkes. Et nytt trykk på Juristnissen starter skrivingen igjen.
+- Hint: Juristnissen har hele tiden en snakkeboble «Ikke forstyrr meg mens jeg jobber!»
+- For at det ikke skal være uendelig i praksis, stopper skrivingen uansett ved § 999. Dette er bare en sikring og ikke en løsningsvei.
+- Ingen tilfeldighet: rekkefølgen på paragrafer og plasser er fast. Det eneste tidsstyrte er paragraftakten i fase 2, og den kan alltid stoppes umiddelbart med Juristnissen.
+
 - Etter samtykke vises «Identitet bekreftet av NisseID ✓».
 
 ### Etter verifisering
@@ -73,7 +83,7 @@ Steg 2 ser ut som før: feltene «Navnet ditt» og «Hva tar du med til gildet?�
 2. A: Dra «Lommeboka» og slipp den over QR-koden.
 3. B: Les de fire sifrene lommeboka viser, skriv dem baklengs i «Skriv inn paringskoden», og trykk «Par lommeboka».
 4. C: Fjern krysset for alle opplysninger unntatt «Navn». Trykk «Del valgte opplysninger». Ikke trykk «Godta alle».
-5. D: Rull nedover i vilkårsboksen med musehjulet til «Slutt på vilkårene. Dessverre.» vises og «Jeg samtykker» er aktiv (§ 12 av 12). Trykk så «Jeg samtykker».
+5. D: Rull nedover i vilkårsboksen med musehjulet til § 16 er lest og «Jeg samtykker» blir aktiv. Trykk på Juristnissen (kaffepause), og trykk så «Jeg samtykker».
 6. Trykk «Videre til julestemningen» igjen.
 
 `completeDetails` i `tests/team/solve.js` skal gjøre nøyaktig dette med synlige handlinger:
@@ -81,6 +91,7 @@ Steg 2 ser ut som før: feltene «Navnet ditt» og «Hva tar du med til gildet?�
 - lese den synlige koden og skrive den baklengs
 - vanlige klikk på avkrysningsbokser og knapper
 - `mouse.wheel` over vilkårsboksen i en løkke til «Jeg samtykker» er aktiv, med en øvre grense på antall rulletak, så testen feiler i stedet for å henge
+- klikk på Juristnissen og vent på «Juristnissen har kaffepause» før klikket på «Jeg samtykker»
 
 Ingen `evaluate` som setter `scrollTop` eller tilstand. Er navn eller bidrag tomt/blankt, stopper adapteren etter første «Videre» (steg 2 med feltfeil).
 
@@ -89,7 +100,8 @@ Ingen `evaluate` som setter `scrollTop` eller tilstand. Er navn eller bidrag tom
 **Steg 2:**
 - Alle felles datasett (inkludert navn med mellomrom og æøå) kommer gjennom, også andre gang etter «Endre opplysninger».
 - «Videre» med utfylte felter går ikke til steg 3 før A–D er fullført.
-- Feil slipp i A, feil kode i B, for mye eller for lite deling i C, og samtykke før rulling i D gir hver sin beskjed og blokkerer videregang.
+- Feil slipp i A, feil kode i B, for mye eller for lite deling i C, og samtykke før § 16 i D gir hver sin beskjed og blokkerer videregang.
+- I fase 2 flytter «Jeg samtykker» seg ved hver ny paragraf, og Juristnissens kaffepause stopper både skrivingen og flyttingen.
 - Endret navn etter verifisering krever ny verifisering.
 - Ingen nettverkskall, ingen lagring, ingen tidsavhengig venting eller tilfeldighet.
 - Gruppens tester dekker hver deloppgave A–D og Julenissen-egget. Eksisterende baseline-tester tilpasses den nye flyten.
