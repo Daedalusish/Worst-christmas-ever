@@ -1,0 +1,44 @@
+/* Hold all gruppens styling under .challenge-stage. Steg 1 og 5 er faste. */
+.challenge-stage .details-fields { display: grid; gap: 26px; margin-top: 34px; }
+.challenge-stage .field label { display: block; font-size: .85rem; font-weight: 650; margin-bottom: 9px; }
+.challenge-stage .field input, .challenge-stage .field textarea { display: block; width: 100%; min-height: 50px; border: 1px solid #a6ad9e; border-radius: 3px; background: #fffefa; padding: 12px 14px; color: #293c32; font-size: .95rem; }
+.challenge-stage .field textarea { resize: vertical; }
+.challenge-stage .field [aria-invalid='true'] { border: 2px solid #9c322b; }
+.challenge-stage .field-hint { font-size: .75rem; color: #65705f; margin-top: 8px; }
+.challenge-stage .field-error { font-size: .82rem; color: #9c322b; margin-top: 10px; font-weight: 600; }
+.challenge-stage .rosin-note { padding: 14px 18px; background: #f4e9dc; border: 1px dashed #b68f77; color: #803e37; margin-top: 20px; font-size: .85rem; }
+.challenge-stage .mood-panel { margin-top: 32px; padding: 30px; border: 1px solid #d9dece; background: #f2f2e8; text-align: center; }
+.challenge-stage .mood-star { color: #803e37; display: block; font-size: 2.5rem; line-height: 1; margin-bottom: 20px; }
+.challenge-stage .mood-panel label { display: block; font-weight: 600; font-size: .9rem; }
+.challenge-stage .mood-value { display: block; font: 4rem/1.25 Georgia, serif; color: #214b3b; margin-block: 12px; }
+.challenge-stage .mood-value span { font: .9rem 'Avenir Next', sans-serif; color: #65705f; }
+.challenge-stage input[type='range'] { display: block; width: 100%; min-height: 44px; accent-color: #214b3b; cursor: pointer; }
+.challenge-stage .mood-endpoints { display: flex; justify-content: space-between; gap: 10px; font-size: .68rem; color: #65705f; }
+.challenge-stage .mood-description { font-family: Georgia, serif; font-style: italic; font-size: 1.3rem; color: #803e37; margin-top: 24px; }
+.challenge-stage .table-scene { position: relative; width: min(100%, 480px); height: 350px; margin: 30px auto 10px; }
+.challenge-stage .dinner-table { position: absolute; inset: 68px 62px; border: 8px double #bcc7ac; border-radius: 45%; background: #e8eddf; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #214b3b; }
+.challenge-stage .dinner-table span { font-size: .52rem; letter-spacing: .14em; }
+.challenge-stage .dinner-table strong { font: italic 2.2rem/1.6 Georgia, serif; font-weight: 400; }
+.challenge-stage .seat { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #a6ad9e; border-radius: 50% 50% 5px 5px; background: #fffefa; color: #214b3b; font-weight: 650; cursor: pointer; }
+.challenge-stage .seat:hover { background: #e8eddf; }
+.challenge-stage .seat[aria-pressed='true'] { background: #214b3b; color: #fffdf6; border: 3px solid #b5976d; }
+.challenge-stage .seat-1 { top: 8px; left: calc(30% - 24px); }
+.challenge-stage .seat-2 { top: 8px; left: calc(70% - 24px); }
+.challenge-stage .seat-3 { top: 95px; right: 0; transform: rotate(90deg); }
+.challenge-stage .seat-4 { bottom: 95px; right: 0; transform: rotate(90deg); }
+.challenge-stage .seat-5 { bottom: 8px; left: calc(70% - 24px); transform: rotate(180deg); }
+.challenge-stage .seat-6 { bottom: 8px; left: calc(30% - 24px); transform: rotate(180deg); }
+.challenge-stage .seat-7 { bottom: 95px; left: 0; transform: rotate(-90deg); }
+.challenge-stage .seat-8 { top: 95px; left: 0; transform: rotate(-90deg); }
+.challenge-stage .seat-3 span, .challenge-stage .seat-4 span { transform: rotate(-90deg); }
+.challenge-stage .seat-5 span, .challenge-stage .seat-6 span { transform: rotate(180deg); }
+.challenge-stage .seat-7 span, .challenge-stage .seat-8 span { transform: rotate(90deg); }
+.challenge-stage .seat-choice { text-align: center; font-size: .85rem; }
+@media (max-width: 600px) {
+  .challenge-stage .mood-panel { padding: 24px 16px; }
+  .challenge-stage .table-scene { height: 320px; }
+  .challenge-stage .dinner-table { inset: 66px 48px; border-width: 6px; }
+  .challenge-stage .dinner-table strong { font-size: 1.45rem; }
+  .challenge-stage .dinner-table span { font-size: .4rem; letter-spacing: .06em; }
+  .challenge-stage .seat { width: 42px; height: 44px; }
+}

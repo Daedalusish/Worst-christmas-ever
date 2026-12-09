@@ -1,0 +1,91 @@
+.site-shell { width: min(1080px, 100% - 64px); margin: 0 auto; }
+.masthead { min-height: 116px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #d6d9cb; }
+.wordmark { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-family: Georgia, serif; font-size: 1.4rem; letter-spacing: 0.08em; line-height: 1.3; }
+.wordmark-symbol { font-size: 2.7rem; color: #803e37; }
+.wordmark-caption { display: block; font: 500 0.52rem/1.8 'Avenir Next', sans-serif; letter-spacing: 0.17em; }
+.masthead-note { font-size: 0.78rem; color: #586356; font-style: italic; }
+.steps { display: flex; justify-content: center; gap: 40px; padding: 25px 0; margin: 0; list-style: none; }
+.step { display: flex; align-items: center; gap: 9px; color: #656b60; font-size: 0.75rem; }
+.step-number { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #c0c7b8; border-radius: 50%; font-size: 0.6rem; }
+.is-current { color: #214b3b; font-weight: 700; }
+.is-current .step-number { background: #214b3b; border-color: #214b3b; color: #fffdf6; }
+.invitation-card { background: #fffdf6; border: 1px solid #d9d9ca; border-top: 4px solid #214b3b; box-shadow: 0 12px 34px #293c3206; padding: 52px 56px; }
+.eyebrow { color: #803e37; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 18px; }
+.lead { max-width: 600px; color: #586356; font-size: 1.05rem; margin-top: 22px; line-height: 1.7; }
+.invitation-intro { display: flex; align-items: center; gap: 48px; justify-content: space-between; }
+.invitation-intro > div:first-child { max-width: 660px; }
+.date-seal { flex: 0 0 128px; width: 128px; height: 142px; border: 1px solid #b68f77; border-radius: 60px 60px 3px 3px; outline: 1px solid #b68f77; outline-offset: -7px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #803e37; transform: rotate(5deg); }
+.date-seal span { font-size: 0.53rem; letter-spacing: 0.17em; }
+.date-seal strong { font: 500 3.7rem/1.15 Georgia, serif; }
+.event-details { display: grid; grid-template-columns: 1fr 1.3fr 1.1fr; gap: 24px; padding: 24px 0; margin-top: 34px; border-block: 1px solid #deded1; }
+dt { color: #65705f; font-size: 0.7rem; margin-bottom: 5px; }
+dd { margin: 0; font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }
+.invitation-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 42px; padding-top: 34px; }
+.welcome-copy > p { margin-top: 16px; font-size: 0.88rem; }
+.welcome-copy .small-print { font-size: 0.72rem; color: #65705f; }
+.programme { background: #f2f2e8; border: 1px solid #e4e5d8; padding: 24px; align-self: start; }
+.programme .eyebrow { font-size: 0.56rem; margin-bottom: 8px; }
+.programme h2 { font-size: 1.4rem; }
+.programme ol { list-style: none; padding: 0; margin: 20px 0 0; }
+.programme li { display: flex; align-items: baseline; gap: 16px; margin-top: 16px; font-size: 0.76rem; }
+.programme li > span { color: #803e37; font-size: 0.68rem; font-variant-numeric: tabular-nums; }
+.programme li strong { font-weight: 650; }
+.programme li p { color: #586356; font-size: 0.72rem; margin-top: 2px; }
+.invitation-actions { display: flex; align-items: center; gap: 24px; padding-top: 32px; margin-top: 32px; border-top: 1px solid #deded1; }
+.invitation-actions > p { color: #65705f; font-size: 0.73rem; }
+.form-page, .confirmation-page { max-width: 740px; margin-inline: auto; }
+.form-page h1, .confirmation-page h1 { font-size: clamp(2.7rem, 5vw, 3.8rem); }
+.demo-note { border-left: 2px solid #b5976d; padding: 4px 0 4px 14px; font-size: 0.74rem; color: #65705f; margin-top: 30px; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 22px; border: 1px solid #214b3b; border-radius: 4px; padding: 14px 24px; min-height: 50px; background: #214b3b; color: #fffdf6; font-size: 0.9rem; font-weight: 650; cursor: pointer; }
+.primary-button:hover { background: #16372b; }
+.text-button { border: 0; border-radius: 2px; background: transparent; color: #344f40; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; font-size: 0.78rem; padding: 12px 4px; min-height: 44px; }
+.text-button:hover { color: #803e37; }
+.confirmation-seal { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid #aab6a1; border-radius: 50%; background: #edf1e4; color: #214b3b; font-size: 1.6rem; margin-bottom: 24px; }
+.registration-summary { margin-top: 32px; background: #f2f2e8; padding: 8px 24px; }
+.registration-summary > div { padding-block: 16px; }
+.registration-summary > div + div { border-top: 1px solid #d9dece; }
+.registration-summary dd { font-size: 1rem; white-space: pre-wrap; }
+.confirmation-reminder { margin-top: 26px; font-size: 0.83rem; }
+.confirmation-reminder p { color: #65705f; margin-top: 5px; }
+.site-footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 30px; font-size: 0.65rem; color: #65705f; }
+
+@media (max-width: 850px) {
+  .invitation-card { padding: 36px 30px; }
+  .invitation-intro { gap: 24px; }
+  .date-seal { flex-basis: 100px; width: 100px; height: 120px; }
+  .date-seal strong { font-size: 3rem; }
+  .invitation-body { gap: 24px; }
+  .masthead-note { display: none; }
+}
+
+@media (max-width: 600px) {
+  .site-shell { width: calc(100% - 28px); }
+  .masthead { min-height: 88px; }
+  .wordmark { font-size: 1.15rem; }
+  .wordmark-symbol { font-size: 2.3rem; }
+  .steps { gap: 13px; padding-block: 20px; }
+  .step { font-size: 0.63rem; gap: 5px; }
+  .step-number { width: 21px; height: 21px; font-size: 0.55rem; }
+  .invitation-card { padding: 30px 22px; }
+  .invitation-intro { display: block; }
+  .date-seal { display: none; }
+  .eyebrow { font-size: 0.57rem; letter-spacing: 0.11em; }
+  .lead { font-size: 0.95rem; }
+  .event-details { grid-template-columns: 1fr; gap: 16px; }
+  .invitation-body, .form-grid { grid-template-columns: 1fr; }
+  .invitation-body { gap: 28px; }
+  .invitation-actions, .form-actions { flex-direction: column; align-items: stretch; gap: 14px; }
+  .invitation-actions > p { text-align: center; }
+  .primary-button { width: 100%; padding-inline: 15px; }
+  .programme { padding: 20px; }
+  .form-grid { margin-top: 28px; gap: 22px; }
+  .field label span { display: inline-block; }
+  .site-footer { flex-direction: column; gap: 4px; text-align: center; font-size: 0.62rem; }
+}
+
+@media (max-width: 600px) {
+  .steps { gap: 0; justify-content: space-between; }
+  .step { flex-direction: column; gap: 5px; font-size: .54rem; }
+  .step-label { white-space: nowrap; }
+}

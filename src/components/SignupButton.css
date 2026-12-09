@@ -1,0 +1,23 @@
+.signup-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid #214b3b;
+  border-radius: 4px;
+  background: #214b3b;
+  color: #fffdf6;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.signup-button:hover { background: #16372b; }
+.signup-button:focus-visible { outline: 3px solid #9a3d25; outline-offset: 4px; }
+.signup-button span { font-size: 1.4em; line-height: 1; }
+
+@media (max-width: 600px) {
+  .signup-button { width: 100%; }
+}
